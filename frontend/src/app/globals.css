@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--clay);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--clay);
+  --color-ink: var(--ink);
+  --color-bone: var(--bone);
+  --color-clay: var(--clay);
+  --color-stone: var(--stone);
+  --font-sans: var(--font-body), var(--font-arabic), system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-arabic), system-ui, sans-serif;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+}
+
+:root {
+  --bone: #f3efe7;
+  --ink: #14130f;
+  --stone: #8a8374;
+  --clay: #9c4a30;
+  --background: var(--bone);
+  --foreground: var(--ink);
+  --card: #ece7db;
+  --muted: #e6e0d2;
+  --muted-foreground: #6f695c;
+  --border: #d5cdbb;
+  --primary: var(--ink);
+  --primary-foreground: var(--bone);
+  --radius: 3px;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "kern";
+  }
+  ::selection { background: var(--ink); color: var(--bone); }
+  :focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+}
+
+/* Display type: heavy, tight, uppercase in English. Arabic gets normal tracking. */
+.display {
+  font-family: var(--font-display), var(--font-arabic), sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+}
+html[lang="ar"] .display { letter-spacing: 0; line-height: 1.15; text-transform: none; font-weight: 700; }
+.eyebrow {
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted-foreground); font-weight: 500;
+}
+html[lang="ar"] .eyebrow { letter-spacing: 0.02em; text-transform: none; font-size: 0.8rem; }
+
+/* Motion: restrained. One easing curve everywhere. */
+:root { --ease: cubic-bezier(0.22, 0.8, 0.22, 1); }
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: var(--d, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+.line-mask { display: block; overflow: hidden; padding-block: 0.06em; }
+.line-mask > span { display: block; transform: translateY(105%); animation: rise 1.1s var(--ease) forwards; animation-delay: var(--d, 0ms); }
+@keyframes rise { to { transform: none; } }
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+.fade-in { animation: fade 1.2s var(--ease) both; animation-delay: var(--d, 0ms); }
+@keyframes drift { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.marquee { display: flex; width: max-content; animation: drift 38s linear infinite; }
+html[dir="rtl"] .marquee { animation-direction: reverse; }
+
+.u-link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ease); }
+.u-link:hover { background-size: 100% 1px; }
+html[dir="rtl"] .u-link { background-position: 100% 100%; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  height: 3.25rem; padding-inline: 2rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--ink); color: var(--bone); border: 1px solid var(--ink);
+  transition: background 0.4s var(--ease), color 0.4s var(--ease), transform 0.4s var(--ease);
+}
+html[lang="ar"] .btn { letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
+.btn:hover { background: transparent; color: var(--ink); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.4; pointer-events: none; }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--bone); }
+.field {
+  width: 100%; height: 3.25rem; padding-inline: 1rem; background: transparent; border: 1px solid var(--border);
+  font-size: 1rem; transition: border-color 0.3s var(--ease);
+}
+textarea.field { height: auto; padding-block: 0.8rem; }
+.field:focus { border-color: var(--ink); outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .line-mask > span, .fade-in { animation: none; transition: none; opacity: 1; transform: none; }
+  .marquee { animation: none; }
+}
