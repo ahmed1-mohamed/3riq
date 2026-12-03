@@ -1,5 +1,20 @@
 {
-  "nav": { "shop": "Shop", "story": "Story", "cart": "Cart", "account": "Account", "login": "Sign in", "logout": "Sign out", "menu": "Menu", "lang": "العربية" },
+  "nav": {
+    "shop": "Shop",
+    "story": "Story",
+    "cart": "Cart",
+    "account": "Account",
+    "login": "Sign in",
+    "logout": "Sign out",
+    "hoodies": "Hoodies",
+    "sweatpants": "Sweatpants",
+    "new": "New",
+    "contact": "Contact",
+    "menu": "Menu",
+    "lang": "العربية",
+    "theme": "Switch light / dark",
+    "language": "Switch language"
+  },
   "home": {
     "eyebrow": "Winter 2025 / Egyptian cotton",
     "caption": "Hoodies and sweatpants from 3Riq. Heavy cotton, clean cut, real warranty. The New Standard.",
@@ -20,43 +35,125 @@
     "storyBody": "3Riq is for men who notice the weight of a fabric and the finish of a seam. No giant logos. Just pieces made properly, by people who are proud of where they come from."
   },
   "shop": {
-    "title": "Shop", "all": "All", "hoodies": "Hoodies", "sweatpants": "Sweatpants",
-    "sort": "Sort", "newest": "Newest", "priceAsc": "Price: low to high", "priceDesc": "Price: high to low",
-    "empty": "Nothing here yet.", "colors": "colors", "from": "EGP", "soldOut": "Sold out"
+    "title": "Shop",
+    "all": "All",
+    "hoodies": "Hoodies",
+    "sweatpants": "Sweatpants",
+    "sort": "Sort",
+    "newest": "Newest",
+    "priceAsc": "Price: low to high",
+    "priceDesc": "Price: high to low",
+    "empty": "Nothing here yet.",
+    "colors": "colors",
+    "from": "EGP",
+    "soldOut": "Sold out"
   },
   "product": {
-    "color": "Color", "size": "Size", "add": "Add to cart", "added": "Added to cart", "pickSize": "Select a size",
-    "soldOut": "Sold out", "left": "Only {n} left", "details": "Details", "shipping": "Delivery across Egypt. Pay cash on delivery.",
-    "warranty": "Real warranty on stitching and fabric.", "back": "Back to shop"
+    "color": "Color",
+    "size": "Size",
+    "add": "Add to cart",
+    "added": "Added to cart",
+    "pickSize": "Select a size",
+    "soldOut": "Sold out",
+    "left": "Only {n} left",
+    "details": "Details",
+    "shipping": "Delivery across Egypt. Pay cash on delivery.",
+    "warranty": "Real warranty on stitching and fabric.",
+    "back": "Back to shop"
   },
   "cart": {
-    "title": "Your cart", "empty": "Your cart is empty.", "continue": "Continue shopping", "subtotal": "Subtotal",
-    "shippingNote": "Shipping is calculated at checkout.", "checkout": "Checkout", "remove": "Remove", "qty": "Qty"
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "subtotal": "Subtotal",
+    "shippingNote": "Shipping is calculated at checkout.",
+    "checkout": "Checkout",
+    "remove": "Remove",
+    "qty": "Qty"
   },
   "checkout": {
-    "title": "Checkout", "contact": "Delivery details", "name": "Full name", "phone": "Mobile (01xxxxxxxxx)",
-    "governorate": "Governorate", "choose": "Choose governorate", "city": "City / area", "address": "Street address",
-    "notes": "Notes (optional)", "payment": "Payment", "cod": "Cash on delivery", "codNote": "Pay the courier when your order arrives.",
-    "summary": "Summary", "subtotal": "Subtotal", "shipping": "Shipping", "total": "Total", "place": "Place order",
-    "placing": "Placing order...", "needLogin": "Sign in to place your order.", "pickGov": "Pick a governorate to see shipping."
+    "title": "Checkout",
+    "contact": "Delivery details",
+    "name": "Full name",
+    "phone": "Mobile (01xxxxxxxxx)",
+    "governorate": "Governorate",
+    "choose": "Choose governorate",
+    "city": "City / area",
+    "address": "Street address",
+    "notes": "Notes (optional)",
+    "payment": "Payment",
+    "cod": "Cash on delivery",
+    "codNote": "Pay the courier when your order arrives.",
+    "summary": "Summary",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "total": "Total",
+    "place": "Place order",
+    "placing": "Placing order...",
+    "needLogin": "Sign in to place your order.",
+    "pickGov": "Pick a governorate to see shipping."
   },
   "auth": {
-    "loginTitle": "Sign in", "registerTitle": "Create account", "email": "Email", "password": "Password (8+ characters)",
-    "name": "Full name", "phone": "Mobile (optional)", "submitLogin": "Sign in", "submitRegister": "Create account",
-    "noAccount": "No account yet?", "haveAccount": "Already have an account?", "bad": "Wrong email or password."
+    "loginTitle": "Sign in",
+    "registerTitle": "Create account",
+    "email": "Email",
+    "password": "Password (8+ characters)",
+    "name": "Full name",
+    "phone": "Mobile (optional)",
+    "submitLogin": "Sign in",
+    "submitRegister": "Create account",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "bad": "Wrong email or password."
   },
   "orders": {
-    "title": "Your orders", "none": "No orders yet.", "order": "Order", "status": "Status", "total": "Total", "cancel": "Cancel order",
-    "PENDING": "Pending", "CONFIRMED": "Confirmed", "SHIPPED": "Shipped", "DELIVERED": "Delivered", "CANCELLED": "Cancelled"
+    "title": "Your orders",
+    "none": "No orders yet.",
+    "order": "Order",
+    "status": "Status",
+    "total": "Total",
+    "cancel": "Cancel order",
+    "PENDING": "Pending",
+    "CONFIRMED": "Confirmed",
+    "SHIPPED": "Shipped",
+    "DELIVERED": "Delivered",
+    "CANCELLED": "Cancelled"
   },
-  "success": { "title": "Order placed.", "body": "We will call you to confirm. Pay cash when it arrives.", "number": "Order number", "view": "View my orders" },
+  "success": {
+    "title": "Order placed.",
+    "body": "We will call you to confirm. Pay cash when it arrives.",
+    "number": "Order number",
+    "view": "View my orders"
+  },
   "story": {
-    "title": "Deep-rooted.", "lead": "3Riq plays on عريق, the Arabic word for deep-rooted and distinguished. Egyptian cotton is where we start. A modern name is where we are going.",
-    "b1t": "The Modern Taurus", "b1d": "Stubborn about quality. Bold without noise. We do not chase trends, we set the standard.",
-    "b2t": "Not the cheap alternative", "b2d": "Global brands are the alternative to 3Riq. Premium quality, a real warranty, a fair price.",
-    "b3t": "Proudly Egyptian", "b3d": "Made here, for men here. Never apologising for where we come from."
+    "title": "Deep-rooted.",
+    "lead": "3Riq plays on عريق, the Arabic word for deep-rooted and distinguished. Egyptian cotton is where we start. A modern name is where we are going.",
+    "b1t": "The Modern Taurus",
+    "b1d": "Stubborn about quality. Bold without noise. We do not chase trends, we set the standard.",
+    "b2t": "Not the cheap alternative",
+    "b2d": "Global brands are the alternative to 3Riq. Premium quality, a real warranty, a fair price.",
+    "b3t": "Proudly Egyptian",
+    "b3d": "Made here, for men here. Never apologising for where we come from."
   },
-  "footer": { "tag": "Quality. Defined.", "rights": "All rights reserved.", "ig": "Instagram" },
-  "notFound": { "title": "Page not found", "back": "Back home" },
-  "error": { "title": "Something went wrong", "retry": "Try again" }
+  "footer": {
+    "tag": "Quality. Defined.",
+    "rights": "All rights reserved.",
+    "ig": "Instagram"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back home"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "retry": "Try again"
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "Questions about sizing, an order or a delivery? Write to us. We reply fast.",
+    "ig": "Instagram",
+    "wa": "WhatsApp",
+    "mail": "Email",
+    "hours": "Replies every day, 10am to 10pm Cairo time."
+  }
 }

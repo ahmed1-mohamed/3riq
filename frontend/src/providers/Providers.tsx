@@ -10,7 +10,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <ReactQueryProvider>
         <CartProvider>
           {children}
-          <Toaster position="bottom-center" toastOptions={{ style: { borderRadius: 2, background: "#14130f", color: "#f3efe7", border: "none" } }} />
+          <Toaster position="bottom-center" toastOptions={{ style: { borderRadius: 2, background: "var(--ink)", color: "var(--bone)", border: "none" } }} />
         </CartProvider>
       </ReactQueryProvider>
     </SessionProvider>

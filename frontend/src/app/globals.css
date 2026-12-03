@@ -26,6 +26,7 @@
   --color-bone: var(--bone);
   --color-clay: var(--clay);
   --color-stone: var(--stone);
+  --color-tile: var(--tile);
   --font-sans: var(--font-body), var(--font-arabic), system-ui, sans-serif;
   --font-display: var(--font-display), var(--font-arabic), system-ui, sans-serif;
   --radius-sm: 2px;
@@ -48,6 +49,21 @@
   --primary: var(--ink);
   --primary-foreground: var(--bone);
   --radius: 3px;
+  --tile: #e6e0d2;
+  --header: rgba(243, 239, 231, 0.88);
+}
+.dark {
+  --bone: #12110e;
+  --ink: #efe9dd;
+  --stone: #8a8374;
+  --clay: #cf7a58;
+  --card: #1c1a16;
+  --muted: #1c1a16;
+  --muted-foreground: #a39c8c;
+  --border: #302d27;
+  --tile: #cdc5b3;
+  --header: rgba(18, 17, 14, 0.85);
+  color-scheme: dark;
 }
 
 @layer base {
@@ -64,16 +80,24 @@
 /* Display type: heavy, tight, uppercase in English. Arabic gets normal tracking. */
 .display {
   font-family: var(--font-display), var(--font-arabic), sans-serif;
+  font-stretch: 118%;
   font-weight: 800;
+  text-wrap: balance;
   text-transform: uppercase;
   letter-spacing: -0.035em;
   line-height: 0.88;
 }
-html[lang="ar"] .display { letter-spacing: 0; line-height: 1.15; text-transform: none; font-weight: 700; }
+html[lang="ar"] .display { font-family: var(--font-kufi), var(--font-arabic), sans-serif; font-stretch: 100%; letter-spacing: 0; line-height: 1.15; text-transform: none; font-weight: 700; }
 .eyebrow {
   font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--muted-foreground); font-weight: 500;
 }
 html[lang="ar"] .eyebrow { letter-spacing: 0.02em; text-transform: none; font-size: 0.8rem; }
+
+/* Editorial serif accent (English only) */
+.serif { font-family: var(--font-serif), serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.02em; font-stretch: 100%; }
+html[lang="ar"] .display.latin { font-family: var(--font-display), sans-serif; font-stretch: 118%; letter-spacing: -0.035em; line-height: 0.88; text-transform: uppercase; font-weight: 800; }
+body { font-variant-numeric: lining-nums; }
+.tnum { font-variant-numeric: tabular-nums; }
 
 /* Motion: restrained. One easing curve everywhere. */
 :root { --ease: cubic-bezier(0.22, 0.8, 0.22, 1); }
@@ -96,14 +120,18 @@ html[dir="rtl"] .u-link { background-position: 100% 100%; }
   display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
   height: 3.25rem; padding-inline: 2rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
   background: var(--ink); color: var(--bone); border: 1px solid var(--ink);
-  transition: background 0.4s var(--ease), color 0.4s var(--ease), transform 0.4s var(--ease);
+  position: relative; overflow: hidden; isolation: isolate;
+  transition: color 0.5s var(--ease), transform 0.4s var(--ease);
 }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bone); transform: translateY(101%); transition: transform 0.55s var(--ease); }
+.btn:hover::before { transform: none; }
 html[lang="ar"] .btn { letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
-.btn:hover { background: transparent; color: var(--ink); }
+.btn:hover { color: var(--ink); }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.4; pointer-events: none; }
 .btn-ghost { background: transparent; color: var(--ink); }
-.btn-ghost:hover { background: var(--ink); color: var(--bone); }
+.btn-ghost::before { background: var(--ink); }
+.btn-ghost:hover { color: var(--bone); }
 .field {
   width: 100%; height: 3.25rem; padding-inline: 1rem; background: transparent; border: 1px solid var(--border);
   font-size: 1rem; transition: border-color 0.3s var(--ease);
@@ -111,7 +139,38 @@ html[lang="ar"] .btn { letter-spacing: 0; text-transform: none; font-size: 0.95r
 textarea.field { height: auto; padding-block: 0.8rem; }
 .field:focus { border-color: var(--ink); outline: none; }
 
+/* Hero art wipe */
+.wipe { clip-path: inset(0 0 100% 0); animation: wipe 1.4s var(--ease) forwards; animation-delay: var(--d, 0ms); }
+@keyframes wipe { to { clip-path: inset(0 0 0 0); } }
+/* Word-by-word heading reveal */
+.w-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-block: 0.08em; margin-block: -0.08em; }
+.w-mask > span { display: inline-block; transform: translateY(110%); transition: transform 1s var(--ease); transition-delay: var(--d, 0ms); }
+.in .w-mask > span, .w-in .w-mask > span { transform: none; }
+/* Header hides on scroll down */
+.hdr { transition: transform 0.6s var(--ease), background-color 0.5s, border-color 0.5s; }
+.hdr.away { transform: translateY(-100%); }
+/* Cart badge bump + theme icon swap */
+@keyframes bump { 0% { transform: scale(1) } 40% { transform: scale(1.45) } 100% { transform: scale(1) } }
+.bump { animation: bump 0.5s var(--ease); }
+.icon-btn { display: flex; height: 2.75rem; width: 2.75rem; align-items: center; justify-content: center; transition: opacity 0.3s, transform 0.5s var(--ease); }
+.icon-btn:hover { opacity: 0.6; }
+.icon-btn:active { transform: scale(0.92); }
+.theme-ico { transition: transform 0.7s var(--ease); }
+.icon-btn:hover .theme-ico { transform: rotate(40deg); }
+/* Page transition */
+.page-in { animation: pagein 0.7s var(--ease) both; }
+@keyframes pagein { from { opacity: 0; transform: translateY(10px); } }
+.marquee:hover { animation-play-state: paused; }
+/* Product card: soft lift */
+.card-art { transition: transform 1s var(--ease); }
+a:hover > .tile-wrap .card-art { transform: scale(1.045) translateY(-1.5%); }
+
 @media (prefers-reduced-motion: reduce) {
+  .wipe, .page-in, .bump { animation: none; clip-path: none; }
+  .w-mask > span { transform: none; transition: none; }
   .reveal, .line-mask > span, .fade-in { animation: none; transition: none; opacity: 1; transform: none; }
   .marquee { animation: none; }
 }
+
+/* Footer stays a dark block in both themes */
+.dark .site-footer { --ink: #1c1a16; --bone: #efe9dd; }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Archivo, IBM_Plex_Sans_Arabic, Instrument_Serif, Noto_Kufi_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -11,7 +11,11 @@ import "../globals.css";
 
 const display = Archivo({ subsets: ["latin"], variable: "--font-display", axes: ["wdth"], weight: "variable" });
 const body = Archivo({ subsets: ["latin"], variable: "--font-body", weight: "variable" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif" });
+const kufi = Noto_Kufi_Arabic({ subsets: ["arabic"], weight: ["500", "600", "700", "800"], variable: "--font-kufi" });
 const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["300", "400", "500", "600", "700"], variable: "--font-arabic" });
+
+const themeInit = `try{var t=localStorage.getItem("3riq-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
 
 export const metadata: Metadata = {
   title: { default: "3Riq. Quality. Defined.", template: "%s | 3Riq" },
@@ -30,7 +34,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${display.variable} ${body.variable} ${arabic.variable}`}>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${display.variable} ${body.variable} ${arabic.variable} ${serif.variable} ${kufi.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head>
       <body className="flex min-h-screen flex-col">
         <NextIntlClientProvider>
           <Providers>

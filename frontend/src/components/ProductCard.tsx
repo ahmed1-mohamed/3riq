@@ -10,8 +10,8 @@ export async function ProductCard({ p }: { p: Product }) {
   const soldOut = p.variants.every((v) => v.stock === 0);
   return (
     <Link href={`/product/${p.slug}`} className="group block">
-      <div className="relative aspect-[4/5] overflow-hidden bg-muted">
-        <ProductArt product={p} className="h-full w-full p-[3%] transition-transform duration-[900ms] ease-[var(--ease)] group-hover:scale-[1.045]" />
+      <div className="tile-wrap relative aspect-[4/5] overflow-hidden bg-tile">
+        <ProductArt product={p} className="card-art h-full w-full p-[3%]" />
         {soldOut && <span className="absolute start-3 top-3 bg-ink px-2 py-1 text-[11px] uppercase tracking-wider text-bone">{t("soldOut")}</span>}
       </div>
       <div className="mt-4 flex items-start justify-between gap-4">

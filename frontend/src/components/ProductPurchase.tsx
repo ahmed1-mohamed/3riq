@@ -31,7 +31,7 @@ export function ProductPurchase({ product, description, notes }: { product: Prod
   return (
     <div className="mt-6 grid gap-10 md:grid-cols-12 md:gap-16">
       <div className="md:col-span-7">
-        <div className="fade-in sticky top-24 aspect-[4/5] bg-muted">
+        <div className="fade-in sticky top-24 aspect-[4/5] bg-tile">
           <div key={color} className="fade-in h-full w-full">
             <ProductArt product={product} color={color} className="h-full w-full p-[9%]" />
           </div>

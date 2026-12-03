@@ -21,7 +21,7 @@ export default function CartPage() {
           <ul className="divide-y divide-border border-y border-border md:col-span-8">
             {lines.map((l) => (
               <li key={l.variantId} className="flex gap-5 py-6">
-                <Link href={`/product/${l.slug}`} className="block h-32 w-28 shrink-0 bg-muted">
+                <Link href={`/product/${l.slug}`} className="block h-32 w-28 shrink-0 bg-tile">
                   <GarmentArt kind={kindOf({ slug: l.slug, category: "" })} color={l.color} className="h-full w-full p-2" />
                 </Link>
                 <div className="flex flex-1 flex-col justify-between">
