@@ -32,7 +32,7 @@ export default async function Shop({ params, searchParams }: { params: Promise<{
       <div className="mt-10 flex flex-col gap-5 border-y border-border py-4 md:flex-row md:items-center md:justify-between">
         <nav className="flex gap-6 overflow-x-auto text-sm">
           {cats.map((c) => (
-            <Link key={c.k} href={href(c.k, sort ?? "")} className={`whitespace-nowrap pb-0.5 ${(category ?? "") === c.k ? "border-b border-ink font-medium" : "u-link text-muted-foreground"}`}>{c.l}</Link>
+            <Link key={c.k} href={href(c.k, sort ?? "")} className={`whitespace-nowrap pb-0.5 ${(category ?? "") === c.k ? "text-ink font-medium" : "u-link text-muted-foreground"}`}>{c.l}</Link>
           ))}
         </nav>
         <nav className="flex items-center gap-5 overflow-x-auto text-sm text-muted-foreground">

@@ -37,7 +37,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="relative md:col-span-5">
             <Parallax speed={-0.05}><div className="wipe relative aspect-[4/5] bg-tile" style={{ "--d": "250ms" } as React.CSSProperties}>
               <GarmentArt kind="oversized" color="Black" className="absolute inset-0 h-full w-full p-[8%]" />
-              <span className="absolute bottom-4 start-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground" dir="ltr">Oversized Hoodie / 01</span>
+              <span className="absolute left-4 top-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground" dir="ltr">Oversized Hoodie / 01</span>
             </div></Parallax>
             <div className="fade-in absolute -bottom-6 end-4 hidden aspect-square w-32 bg-card shadow-[0_20px_40px_-24px_rgba(20,19,15,.5)] md:block" style={{ "--d": "700ms" } as React.CSSProperties}>
               <GarmentArt kind="pants" color="Sand" className="h-full w-full p-3" />

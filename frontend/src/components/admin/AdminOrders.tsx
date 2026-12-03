@@ -31,7 +31,7 @@ export function AdminOrders() {
     <div>
       <nav className="flex gap-5 overflow-x-auto border-b border-border pb-3 text-sm">
         {["", ...STATUSES].map((s) => (
-          <button key={s} onClick={() => setFilter(s)} className={`whitespace-nowrap pb-0.5 ${filter === s ? "border-b border-ink font-medium" : "u-link text-muted-foreground"}`}>
+          <button key={s} onClick={() => setFilter(s)} className={`whitespace-nowrap pb-0.5 ${filter === s ? "text-ink font-medium" : "u-link text-muted-foreground"}`}>
             {s ? o(s as "PENDING") : t("all")}
           </button>
         ))}

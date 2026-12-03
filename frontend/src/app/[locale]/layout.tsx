@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Sans_Arabic, Instrument_Serif, Noto_Kufi_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/Footer";
@@ -35,8 +36,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   setRequestLocale(locale);
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${display.variable} ${body.variable} ${arabic.variable} ${serif.variable} ${kufi.variable}`} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: themeInit }} /></head>
       <body className="flex min-h-screen flex-col">
+        <Script id="theme-init" strategy="beforeInteractive">{themeInit}</Script>
         <NextIntlClientProvider>
           <Providers>
             <Header />
