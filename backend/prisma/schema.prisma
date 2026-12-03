@@ -31,6 +31,31 @@ enum PaymentStatus {
   REFUNDED
 }
 
+enum NotificationStatus {
+  LOGGED
+  SENT
+  FAILED
+  SKIPPED
+}
+
+/// One row per WhatsApp order message (sent, failed, or only logged when WhatsApp is not configured).
+model Notification {
+  id        String             @id @default(cuid())
+  orderId   String
+  order     Order              @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  channel   String             @default("whatsapp")
+  event     String
+  to        String
+  template  String
+  body      String
+  status    NotificationStatus
+  error     String?
+  createdAt DateTime           @default(now())
+
+  @@index([orderId])
+  @@index([createdAt])
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -121,6 +146,7 @@ model Order {
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
   items         OrderItem[]
+  notifications Notification[]
 
   @@index([userId])
   @@index([status])

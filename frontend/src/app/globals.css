@@ -174,3 +174,10 @@ a:hover > .tile-wrap .card-art { transform: scale(1.045) translateY(-1.5%); }
 
 /* Footer stays a dark block in both themes */
 .dark .site-footer { --ink: #1c1a16; --bone: #efe9dd; }
+
+/* Admin */
+.btn-sm { height: 2.4rem; padding-inline: 1.1rem; font-size: 0.75rem; }
+.pill { display: inline-block; padding: 0.15rem 0.6rem; font-size: 0.72rem; border: 1px solid var(--border); }
+.pill-ok { border-color: var(--ink); }
+.pill-bad { border-color: var(--clay); color: var(--clay); }
+select.field { appearance: auto; }

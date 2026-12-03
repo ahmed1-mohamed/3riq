@@ -66,6 +66,16 @@ export class ProductsService {
     return this.prisma.variant.update({ where: { id: variantId }, data: { stock } });
   }
 
+  async addVariant(productId: string, v: { size: string; color: string; sku: string; stock: number }) {
+    await this.exists(productId);
+    try {
+      return await this.prisma.variant.create({ data: { ...v, productId } });
+    } catch (e) {
+      if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') throw new ConflictException('SKU or size/color already exists for this product');
+      throw e;
+    }
+  }
+
   private async exists(id: string) {
     if (!(await this.prisma.product.findUnique({ where: { id }, select: { id: true } }))) throw new NotFoundException('Product not found');
   }

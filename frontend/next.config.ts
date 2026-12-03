@@ -10,7 +10,10 @@ const nextConfig: NextConfig = {
   output: "standalone",
   async rewrites() {
     // Browser calls /backend/* on the same origin, so there is no CORS to configure.
-    return [{ source: "/backend/:path*", destination: `${API_URL}/api/:path*` }];
+    return [
+      { source: "/backend/:path*", destination: `${API_URL}/api/:path*` },
+      { source: "/uploads/:path*", destination: `${API_URL}/uploads/:path*` },
+    ];
   },
 };
 

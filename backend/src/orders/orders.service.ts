@@ -2,6 +2,7 @@ import { BadRequestException, ConflictException, ForbiddenException, Injectable,
 import { OrderStatus, PaymentMethod, Prisma } from '@prisma/client';
 import { CartService } from '../cart/cart.module';
 import { paged } from '../common/pagination';
+import { NotificationsService } from '../notifications/notifications.service';
 import { PaymentsService } from '../payments/payments.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { ShippingService } from '../shipping/shipping.service';
@@ -15,6 +16,7 @@ export class OrdersService {
     private cart: CartService,
     private shipping: ShippingService,
     private payments: PaymentsService,
+    private notifications: NotificationsService,
   ) {}
 
   async create(userId: string, dto: CreateOrderDto) {
@@ -66,6 +68,7 @@ export class OrdersService {
     const init = await provider.init({ orderId: order.id, orderNumber: order.number, amount: order.total, customer: { name: order.customerName, phone: order.phone } });
     const final = await this.prisma.order.update({ where: { id: order.id }, data: { paymentStatus: init.status }, include: { items: true } });
     if (fromCart) await this.cart.clear(userId);
+    void this.notifications.orderEvent(final, 'RECEIVED');
     return { ...final, redirectUrl: init.redirectUrl };
   }
 
@@ -76,7 +79,7 @@ export class OrdersService {
   async list(q: OrderQuery, extra: Prisma.OrderWhereInput = {}) {
     const where: Prisma.OrderWhereInput = { ...extra, ...(q.status ? { status: q.status } : {}) };
     const [items, total] = await this.prisma.$transaction([
-      this.prisma.order.findMany({ where, orderBy: { createdAt: 'desc' }, skip: (q.page - 1) * q.pageSize, take: q.pageSize, include: { items: true } }),
+      this.prisma.order.findMany({ where, orderBy: { createdAt: 'desc' }, skip: (q.page - 1) * q.pageSize, take: q.pageSize, include: { items: true, user: { select: { email: true } } } }),
       this.prisma.order.count({ where }),
     ]);
     return paged(items, total, q);
@@ -103,7 +106,7 @@ export class OrdersService {
   }
 
   async setStatus(id: string, to: OrderStatus) {
-    return this.prisma.$transaction(async (tx) => {
+    const updated = await this.prisma.$transaction(async (tx) => {
       const o = await tx.order.findUnique({ where: { id }, include: { items: true } });
       if (!o) throw new NotFoundException('Order not found');
       if (!canTransition(o.status, to)) throw new BadRequestException(`Cannot move an order from ${o.status} to ${to}`);
@@ -116,5 +119,7 @@ export class OrdersService {
         include: { items: true },
       });
     });
+    void this.notifications.orderEvent(updated, to);
+    return updated;
   }
 }

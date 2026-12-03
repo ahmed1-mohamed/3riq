@@ -63,6 +63,7 @@ export function Header() {
     { href: "/story", label: t("story") },
     { href: "/contact", label: t("contact") },
   ] as const;
+  const isAdmin = session?.user?.role === "ADMIN";
 
   return (
     <header className={`hdr sticky top-0 z-40 ${away && !open ? "away" : ""} ${solid || open ? "border-b border-border backdrop-blur-md" : "border-b border-transparent"}`} style={solid || open ? { background: "var(--header)" } : undefined}>
@@ -80,6 +81,7 @@ export function Header() {
           <ThemeToggle />
           {session ? (
             <div className="hidden items-center gap-5 lg:flex">
+              {isAdmin && <Link href="/admin" className="u-link text-sm text-clay">{t("admin")}</Link>}
               <Link href="/account/orders" className="u-link text-sm">{t("account")}</Link>
               <button onClick={() => signOut({ callbackUrl: `/${locale}` })} className="u-link text-sm text-muted-foreground">{t("logout")}</button>
             </div>
@@ -108,6 +110,7 @@ export function Header() {
             ))}
             {session ? (
               <>
+                {isAdmin && <Link href="/admin" className="py-4 text-lg text-clay">{t("admin")}</Link>}
                 <Link href="/account/orders" className="py-4 text-lg">{t("account")}</Link>
                 <button onClick={() => signOut({ callbackUrl: `/${locale}` })} className="py-2 text-start text-muted-foreground">{t("logout")}</button>
               </>

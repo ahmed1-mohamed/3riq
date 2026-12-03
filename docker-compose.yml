@@ -35,8 +35,15 @@ services:
       CORS_ORIGIN: http://localhost:3000
       SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@3riq.local}
       SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-ChangeMe123!}
+      UPLOAD_DIR: /app/uploads
+      WHATSAPP_MODE: ${WHATSAPP_MODE:-log}
+      WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-}
+      WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+      WHATSAPP_TEMPLATE_LANG: ${WHATSAPP_TEMPLATE_LANG:-ar_EG}
     ports:
       - "4000:4000"
+    volumes:
+      - uploads:/app/uploads
 
   web:
     build:
@@ -56,3 +63,4 @@ services:
 
 volumes:
   pgdata:
+  uploads:

@@ -1,10 +1,14 @@
-import { Body, Controller, Delete, Get, Module, Param, Patch, Post, Put, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Module, Param, Patch, Post, Put, Query, UploadedFile, UseGuards, UseInterceptors } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard, Roles, RolesGuard } from '../common/roles';
 import { OrderQuery, UpdateStatusDto } from '../orders/orders.dto';
 import { OrdersModule } from '../orders/orders.module';
 import { OrdersService } from '../orders/orders.service';
-import { CreateProductDto, ProductQuery, SetStockDto, UpdateProductDto } from '../products/products.dto';
+import { NotificationsService } from '../notifications/notifications.service';
+import { UploadedImage, UploadsService, MAX_UPLOAD_BYTES } from '../uploads/uploads.service';
+import { AdminService } from './admin.service';
+import { CreateProductDto, VariantInput, ProductQuery, SetStockDto, UpdateProductDto } from '../products/products.dto';
 import { ProductsModule } from '../products/products.module';
 import { ProductsService } from '../products/products.service';
 import { ShippingModule } from '../shipping/shipping.module';
@@ -12,7 +16,17 @@ import { ShippingService, UpsertRateDto } from '../shipping/shipping.service';
 
 @ApiTags('admin') @ApiBearerAuth() @UseGuards(JwtAuthGuard, RolesGuard) @Roles('ADMIN') @Controller('admin')
 export class AdminController {
-  constructor(private products: ProductsService, private orders: OrdersService, private shipping: ShippingService) {}
+  constructor(
+    private products: ProductsService, private orders: OrdersService, private shipping: ShippingService,
+    private admin: AdminService, private uploads: UploadsService, private notifications: NotificationsService,
+  ) {}
+
+  @Get('stats') stats() { return this.admin.stats(); }
+  @Get('notifications') notificationLog() { return this.notifications.recent(30); }
+  @Post('uploads')
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: MAX_UPLOAD_BYTES, files: 1 } }))
+  upload(@UploadedFile() file: UploadedImage) { return this.uploads.save(file); }
+  @Post('products/:id/variants') addVariant(@Param('id') id: string, @Body() dto: VariantInput) { return this.products.addVariant(id, dto); }
 
   @Get('products') listProducts(@Query() q: ProductQuery) { return this.products.list(q, true); }
   @Post('products') createProduct(@Body() dto: CreateProductDto) { return this.products.create(dto); }
@@ -28,5 +42,5 @@ export class AdminController {
   @Delete('shipping/:governorate') removeRate(@Param('governorate') g: string) { return this.shipping.remove(g); }
 }
 
-@Module({ imports: [ProductsModule, OrdersModule, ShippingModule], controllers: [AdminController] })
+@Module({ imports: [ProductsModule, OrdersModule, ShippingModule], controllers: [AdminController], providers: [AdminService, UploadsService] })
 export class AdminModule {}

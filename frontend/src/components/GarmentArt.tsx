@@ -63,12 +63,12 @@ export function GarmentArt({ kind, color, className = "" }: { kind: Kind; color:
   );
 }
 
-export function ProductArt({ product, color, className }: { product: Product; color?: string; className?: string }) {
-  const img = product.images[0];
+export function ProductArt({ product, color, className, index = 0 }: { product: Product; color?: string; className?: string; index?: number }) {
+  const img = product.images[index] ?? product.images[0];
   const c = color ?? product.variants[0]?.color ?? "Black";
   if (img && (img.startsWith("http") || img.startsWith("/"))) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={img} alt={product.name} className={`object-cover ${className ?? ""}`} />;
+    return <img src={img} alt={product.name} className={`object-cover ${className ?? ""}`} loading="lazy" />;
   }
   return <GarmentArt kind={kindOf(product)} color={c} className={className} />;
 }

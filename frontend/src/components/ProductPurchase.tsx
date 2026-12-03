@@ -15,6 +15,8 @@ export function ProductPurchase({ product, description, notes }: { product: Prod
   const colors = useMemo(() => [...new Set(product.variants.map((v) => v.color))], [product]);
   const [color, setColor] = useState(colors[0]);
   const [size, setSize] = useState<string | null>(null);
+  const [shot, setShot] = useState(0);
+  const photos = product.images.filter((i) => i.startsWith("/") || i.startsWith("http"));
   const sizes = useMemo(
     () => product.variants.filter((v) => v.color === color).sort((a, b) => SIZE_ORDER.indexOf(a.size) - SIZE_ORDER.indexOf(b.size)),
     [product, color],
@@ -33,8 +35,19 @@ export function ProductPurchase({ product, description, notes }: { product: Prod
       <div className="md:col-span-7">
         <div className="fade-in sticky top-24 aspect-[4/5] bg-tile">
           <div key={color} className="fade-in h-full w-full">
-            <ProductArt product={product} color={color} className="h-full w-full p-[9%]" />
+            <ProductArt product={product} color={color} index={shot} className={photos.length ? "h-full w-full" : "h-full w-full p-[9%]"} />
           </div>
+          {photos.length > 1 && (
+            <div className="absolute inset-x-3 bottom-3 flex gap-2">
+              {photos.map((src, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <button key={src} onClick={() => setShot(i)} aria-label={`${t("photoAlt")} ${i + 1}`} aria-pressed={i === shot}
+                  className={`h-14 w-12 overflow-hidden border transition-opacity ${i === shot ? "border-ink" : "border-transparent opacity-70 hover:opacity-100"}`}>
+                  <img src={src} alt="" className="h-full w-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
       <div className="md:col-span-5 md:pt-6">

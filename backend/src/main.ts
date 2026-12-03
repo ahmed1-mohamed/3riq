@@ -1,14 +1,17 @@
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
 import { env } from './config/env';
 import { configure } from './setup';
+import { uploadDir } from './uploads/uploads.service';
 
 async function bootstrap() {
   const cfg = env(); // fails fast on bad env
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   configure(app);
+  app.useStaticAssets(uploadDir(), { prefix: '/uploads', maxAge: '30d', setHeaders: (res) => res.setHeader('X-Content-Type-Options', 'nosniff') });
   app.enableCors({ origin: cfg.CORS_ORIGIN.split(','), credentials: true });
   const doc = SwaggerModule.createDocument(
     app,
